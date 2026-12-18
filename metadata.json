@@ -1,0 +1,6 @@
+{
+  "name": "PhoneLink",
+  "description": "Connect your Android phone to your Mac over local Wi-Fi or hotspot for notifications, SMS, calls, files, clipboard, gallery, and Find My Phone.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

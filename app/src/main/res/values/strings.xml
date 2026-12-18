@@ -1,0 +1,53 @@
+<resources>
+    <string name="app_name">PhoneLink</string>
+    <string name="tile_send_clipboard">Send clipboard to Mac</string>
+    <string name="share_send_to_mac">Send to Mac</string>
+
+    <string name="notification_channel_status">Connection</string>
+    <string name="notification_channel_status_desc">Persistent status for your local Mac connection</string>
+    <string name="notification_channel_transfers">Transfers</string>
+    <string name="notification_channel_transfers_desc">Progress and completion alerts for file transfers</string>
+    <string name="notification_channel_mirroring">Mirroring</string>
+    <string name="notification_channel_mirroring_desc">Status alerts when screen mirroring is active</string>
+    <string name="notification_channel_alerts">Alerts</string>
+    <string name="notification_channel_alerts_desc">Find My Phone, clipboard copies, and low MacBook battery alerts</string>
+
+    <string name="notif_connected_to">Connected to %1$s</string>
+    <string name="notif_connected_to_with_battery">Connected to %1$s · Mac %2$d%%</string>
+    <string name="notif_battery_summary">Phone %1$s · Mac %2$s</string>
+    <string name="notif_connecting">Connecting to Mac…</string>
+    <string name="notif_connecting_ip">Connecting to %1$s…</string>
+    <string name="notif_handshaking">Handshaking with Mac…</string>
+    <string name="notif_reconnecting">Reconnecting in %1$ds…</string>
+    <string name="notif_pairing_expired">Pairing expired, scan again</string>
+    <string name="notif_disconnected">Disconnected</string>
+    <string name="notif_not_paired">Not paired with a Mac</string>
+
+    <string name="action_disconnect">Disconnect</string>
+    <string name="action_connect">Connect</string>
+
+    <string name="find_phone_title">Find My Phone</string>
+    <string name="find_phone_notif_body">Your Mac is ringing this phone.</string>
+    <string name="find_phone_stop">Stop</string>
+
+    <string name="clipboard_sent_toast">Clipboard sent to Mac</string>
+    <string name="clipboard_empty_or_offline_toast">Clipboard empty or Mac offline</string>
+    <string name="clipboard_copied_toast">Copied to clipboard</string>
+    <string name="clipboard_notif_title">Clipboard from Mac</string>
+    <string name="action_open">Open</string>
+    <string name="action_copy">Copy</string>
+    <string name="not_connected_toast">Mac is not connected</string>
+    <string name="sending_file_to_mac">Sending file to Mac…</string>
+    <string name="sending_multiple_files_to_mac">Sending %1$d files to Mac…</string>
+    <string name="mac_battery_low_title">MacBook battery low (%1$d%%)</string>
+    <string name="mac_battery_low_body">Your paired MacBook is running low on battery. Plug it in soon.</string>
+
+    <string name="share_app_title">Share app</string>
+    <string name="share_app_subtitle">Send phonelink.apk to another device</string>
+    <string name="share_app_subtitle_with_size">Send phonelink.apk (%1$s)</string>
+    <string name="share_app_chooser_title">Share phonelink.apk</string>
+    <string name="share_app_error">Could not prepare phonelink.apk</string>
+    <string name="sending_batch_notif_title">Sending %1$d of %2$d files to Mac</string>
+    <string name="sending_batch_paused_title">Transfer paused · Waiting for Mac</string>
+    <string name="sending_batch_done_title">%1$d sent, %2$d failed</string>
+</resources>

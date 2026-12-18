@@ -18,9 +18,12 @@ import com.example.network.ConnectionState
 import com.example.protocol.BatteryPayload
 import com.example.protocol.ProtocolCodec
 import com.example.service.PhoneLinkService
+import com.example.system.AppReleaseInfo
 import com.example.system.BatchTransferState
 import com.example.system.EnqueueResult
 import com.example.system.MacBatteryState
+import com.example.system.UpdateUiState
+import java.io.File
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -84,6 +87,9 @@ class PhoneLinkViewModel(application: Application) : AndroidViewModel(applicatio
 
     val lastReceivedType: StateFlow<String?> = container.connectionLogRepository.lastReceivedType
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+    val updateUiState: StateFlow<UpdateUiState> = container.appUpdateChecker.state
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), UpdateUiState.Idle)
 
     private val _diagnosticResults = MutableStateFlow<List<IpDiagnosticResult>>(emptyList())
     val diagnosticResults: StateFlow<List<IpDiagnosticResult>> = _diagnosticResults.asStateFlow()
@@ -209,6 +215,30 @@ class PhoneLinkViewModel(application: Application) : AndroidViewModel(applicatio
 
     fun dismissBatchSheet() {
         container.fileTransferManager.dismissBatchSheet()
+    }
+
+    fun checkForAppUpdateOnStart() {
+        container.appUpdateChecker.checkOnStart()
+    }
+
+    fun startAppUpdateDownload(release: AppReleaseInfo) {
+        container.appUpdateChecker.startUpdateDownload(release)
+    }
+
+    fun installAppUpdate(release: AppReleaseInfo, apkFile: File) {
+        container.appUpdateChecker.installApk(release, apkFile)
+    }
+
+    fun openInstallPermissionSettings() {
+        container.appUpdateChecker.openInstallPermissionSettings()
+    }
+
+    fun onAppResumed() {
+        container.appUpdateChecker.onAppResumed()
+    }
+
+    fun dismissUpdateDialog() {
+        container.appUpdateChecker.dismiss()
     }
 
     fun toggleFindPhoneTest() {

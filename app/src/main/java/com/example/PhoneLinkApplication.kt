@@ -6,6 +6,7 @@ import com.example.data.ActivityRepository
 import com.example.data.ConnectionLogRepository
 import com.example.data.PairingStore
 import com.example.network.PhoneLinkClient
+import com.example.system.AppUpdateChecker
 import com.example.system.BatteryMonitor
 import com.example.system.CallHandler
 import com.example.system.ClipboardHandler
@@ -49,6 +50,7 @@ class AppContainer(context: Context) {
     val fileTransferManager = FileTransferManager(context, phoneLinkClient, pairingStore, activityRepository, connectionLogRepository)
     val galleryHandler = GalleryHandler(context, phoneLinkClient, fileTransferManager, mediaStreamServer, connectionLogRepository)
     val findPhoneManager = FindPhoneManager(context, phoneLinkClient, activityRepository, connectionLogRepository)
+    val appUpdateChecker = AppUpdateChecker(context, connectionLogRepository)
 
     val messageRouter = MessageRouter(
         client = phoneLinkClient,

@@ -1015,7 +1015,8 @@ fun PhoneLinkDialog(
     icon: ImageVector? = null,
     dismissLabel: String? = "Cancel",
     onDismiss: (() -> Unit)? = null,
-    isDestructive: Boolean = false
+    isDestructive: Boolean = false,
+    dismissOnConfirm: Boolean = true
 ) {
     val extended = LocalExtendedColors.current
     Dialog(
@@ -1119,7 +1120,7 @@ fun PhoneLinkDialog(
                                 text = confirmLabel,
                                 onClick = {
                                     onConfirm()
-                                    onDismissRequest()
+                                    if (dismissOnConfirm) onDismissRequest()
                                 },
                                 isDestructive = true,
                                 modifier = Modifier.weight(1f),
@@ -1130,7 +1131,7 @@ fun PhoneLinkDialog(
                                 text = confirmLabel,
                                 onClick = {
                                     onConfirm()
-                                    onDismissRequest()
+                                    if (dismissOnConfirm) onDismissRequest()
                                 },
                                 modifier = Modifier.weight(1f),
                                 testTag = "dialog_confirm_button"

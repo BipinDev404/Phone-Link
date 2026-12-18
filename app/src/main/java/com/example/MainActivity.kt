@@ -53,6 +53,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -81,18 +82,22 @@ import com.example.data.TransferDirection
 import com.example.data.TransferRecord
 import com.example.data.TransferStatus
 import com.example.service.PhoneLinkService
+import com.example.system.UpdateUiState
 import com.example.ui.PhoneLinkViewModel
 import com.example.ui.activity.ActivityScreen
 import com.example.ui.components.BatchTransferBottomSheet
 import com.example.ui.components.ListRow
 import com.example.ui.components.LocalToastController
 import com.example.ui.components.PhoneLinkBottomSheet
+import com.example.ui.components.PhoneLinkDialog
 import com.example.ui.components.PhoneLinkProgressBar
 import com.example.ui.components.PrimaryButton
 import com.example.ui.components.SecondaryButton
 import com.example.ui.components.ToastController
 import com.example.ui.components.ToastHost
 import com.example.ui.components.ToastTone
+import androidx.compose.material.icons.outlined.SystemUpdate
+import androidx.compose.ui.res.stringResource
 import com.example.ui.home.HomeScreen
 import com.example.ui.onboarding.OnboardingScreen
 import com.example.ui.scan.ScanPairScreen
@@ -175,6 +180,7 @@ class MainActivity : ComponentActivity() {
                             if (autoClipboard) {
                                 app.container.clipboardHandler.readAndSendIfChanged(force = false)
                             }
+                            viewModel.onAppResumed()
                         }
                         Lifecycle.Event.ON_PAUSE -> {
                             app.container.clipboardHandler.stopForegroundObserving()
@@ -220,6 +226,11 @@ private fun PhoneLinkAppRoot(viewModel: PhoneLinkViewModel) {
     val isTestingConnection by viewModel.isTestingConnection.collectAsStateWithLifecycle()
     val lastSentType by viewModel.lastSentType.collectAsStateWithLifecycle()
     val lastReceivedType by viewModel.lastReceivedType.collectAsStateWithLifecycle()
+    val updateUiState by viewModel.updateUiState.collectAsStateWithLifecycle()
+
+    LaunchedEffect(Unit) {
+        viewModel.checkForAppUpdateOnStart()
+    }
 
     val keepScreenOn = batchTransferState.isActive && !batchTransferState.isPaused
     DisposableEffect(keepScreenOn, context) {
@@ -653,6 +664,85 @@ private fun PhoneLinkAppRoot(viewModel: PhoneLinkViewModel) {
                             inspectedTransferId = null
                         }
                     )
+                }
+
+                when (val update = updateUiState) {
+                    is UpdateUiState.Available -> {
+                        val releaseNotes = update.release.notes.take(280)
+                        val baseMessage = stringResource(
+                            R.string.update_available_message,
+                            update.release.tagName,
+                            BuildConfig.VERSION_NAME
+                        )
+                        val fullMessage = if (releaseNotes.isNotBlank()) {
+                            "$baseMessage\n\n$releaseNotes"
+                        } else {
+                            baseMessage
+                        }
+                        PhoneLinkDialog(
+                            onDismissRequest = { viewModel.dismissUpdateDialog() },
+                            icon = Icons.Outlined.SystemUpdate,
+                            title = stringResource(R.string.update_available_title),
+                            message = fullMessage,
+                            confirmLabel = stringResource(R.string.update_action),
+                            dismissLabel = stringResource(R.string.update_later),
+                            dismissOnConfirm = false,
+                            onConfirm = { viewModel.startAppUpdateDownload(update.release) }
+                        )
+                    }
+
+                    is UpdateUiState.Downloading -> {
+                        PhoneLinkDialog(
+                            onDismissRequest = { viewModel.dismissUpdateDialog() },
+                            icon = Icons.Outlined.SystemUpdate,
+                            title = stringResource(R.string.update_available_title),
+                            message = stringResource(R.string.update_downloading, update.release.tagName),
+                            confirmLabel = "Hide",
+                            dismissLabel = null,
+                            onConfirm = { viewModel.dismissUpdateDialog() }
+                        )
+                    }
+
+                    is UpdateUiState.ReadyToInstall -> {
+                        PhoneLinkDialog(
+                            onDismissRequest = { viewModel.dismissUpdateDialog() },
+                            icon = Icons.Outlined.SystemUpdate,
+                            title = stringResource(R.string.update_available_title),
+                            message = stringResource(R.string.update_ready_install, update.release.tagName),
+                            confirmLabel = stringResource(R.string.update_install_action),
+                            dismissLabel = stringResource(R.string.update_later),
+                            dismissOnConfirm = false,
+                            onConfirm = { viewModel.installAppUpdate(update.release, update.apkFile) }
+                        )
+                    }
+
+                    is UpdateUiState.PermissionRequired -> {
+                        PhoneLinkDialog(
+                            onDismissRequest = { viewModel.dismissUpdateDialog() },
+                            icon = Icons.Outlined.SystemUpdate,
+                            title = stringResource(R.string.update_available_title),
+                            message = stringResource(R.string.update_permission_needed),
+                            confirmLabel = stringResource(R.string.update_open_settings),
+                            dismissLabel = stringResource(R.string.update_later),
+                            dismissOnConfirm = false,
+                            onConfirm = { viewModel.openInstallPermissionSettings() }
+                        )
+                    }
+
+                    is UpdateUiState.Error -> {
+                        PhoneLinkDialog(
+                            onDismissRequest = { viewModel.dismissUpdateDialog() },
+                            icon = Icons.Outlined.SystemUpdate,
+                            title = stringResource(R.string.update_available_title),
+                            message = stringResource(R.string.update_failed, update.message),
+                            confirmLabel = stringResource(R.string.update_action),
+                            dismissLabel = stringResource(R.string.update_later),
+                            dismissOnConfirm = false,
+                            onConfirm = { viewModel.startAppUpdateDownload(update.release) }
+                        )
+                    }
+
+                    UpdateUiState.Idle -> Unit
                 }
             }
         }

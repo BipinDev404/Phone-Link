@@ -50,4 +50,15 @@
     <string name="sending_batch_notif_title">Sending %1$d of %2$d files to Mac</string>
     <string name="sending_batch_paused_title">Transfer paused · Waiting for Mac</string>
     <string name="sending_batch_done_title">%1$d sent, %2$d failed</string>
+
+    <string name="update_available_title">Update available</string>
+    <string name="update_available_message">Version %1$s is available (you have %2$s).</string>
+    <string name="update_action">Update</string>
+    <string name="update_later">Later</string>
+    <string name="update_downloading">Downloading %1$s…</string>
+    <string name="update_ready_install">Update %1$s is ready to install.</string>
+    <string name="update_install_action">Install</string>
+    <string name="update_permission_needed">Allow PhoneLink to install unknown apps to finish updating.</string>
+    <string name="update_open_settings">Open Settings</string>
+    <string name="update_failed">Update failed: %1$s</string>
 </resources>

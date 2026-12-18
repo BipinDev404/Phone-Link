@@ -3,6 +3,9 @@
     <external-path
         name="downloads"
         path="Download/PhoneLink/" />
+    <external-files-path
+        name="updates"
+        path="Download/" />
     <cache-path
         name="cache"
         path="." />

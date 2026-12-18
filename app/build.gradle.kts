@@ -13,8 +13,9 @@ android {
     applicationId = "com.aistudio.phonelink.kplxmq"
     minSdk = 26
     targetSdk = 37
-    versionCode = 1
-    versionName = "1.0"
+    val resolvedVersionCode = System.getenv("VERSION_CODE")?.toIntOrNull()?.takeIf { it > 0 } ?: 1
+    versionCode = resolvedVersionCode
+    versionName = "1.0.$resolvedVersionCode"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }
